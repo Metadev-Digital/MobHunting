@@ -58,7 +58,7 @@ public class MasterMobHunterManager implements Listener {
 		loadData();
 
 		mUpdater = Bukkit.getScheduler().runTaskTimer(MobHunting.getInstance(), new Updater(), 120L,
-				plugin.getConfigManager().masterMobHuntercheckEvery * 20);
+				plugin.getConfigManager().masterMobHuntercheckEvery * 20L);
 
 		Bukkit.getPluginManager().registerEvents(this, plugin);
 		Bukkit.getPluginManager().registerEvents(new MasterMobHunterEvents(), plugin);
@@ -154,23 +154,26 @@ public class MasterMobHunterManager implements Listener {
 			for (String key : config.getKeys(false)) {
 				ConfigurationSection section = config.getConfigurationSection(key);
 				NPC npc = CitizensAPI.getNPCRegistry().getById(Integer.parseInt(key));
-				if (npc != null && npc.hasTrait(MasterMobHunterTrait.class)) {
-					MasterMobHunter mmh = new MasterMobHunter(plugin, npc);
-					if (npc.getTrait(MasterMobHunterTrait.class).stattype == null) {
-						mmh.read(section);
-						n++;
-						section.set(key, null);
-						config.save(file);
+				if (npc != null) {
+					MasterMobHunterTrait mmhTrait = npc.getTraitNullable(MasterMobHunterTrait.class);
+					if (mmhTrait != null) {
+						MasterMobHunter mmh = new MasterMobHunter(plugin, npc);
+						if (mmhTrait.stattype == null && section != null) {
+							mmh.read(section);
+							n++;
+							section.set(key, null);
+							config.save(file);
+						}
+						mMasterMobHunter.put(Integer.valueOf(key), mmh);
+						mmh.getHome();
 					}
-					mMasterMobHunter.put(Integer.valueOf(key), mmh);
-					mmh.getHome();
 				}
 			}
 			MessageHelper.debug("The file citizens-MasterMobHunter.yml is not used anymore and can be deleted.");
 			if (n > 0)
 				MessageHelper.debug("Loaded %s MasterMobHunter Traits's from file.", n);
 		} catch (IOException | InvalidConfigurationException e) {
-			e.printStackTrace();
+			MessageHelper.error(e.getLocalizedMessage());
 		}
 	}
 
@@ -182,14 +185,12 @@ public class MasterMobHunterManager implements Listener {
 	public void onClick(NPCLeftClickEvent event) {
 		NPC npc = event.getNPC();
 		if (isMasterMobHunter(npc)) {
-			@SuppressWarnings("deprecation")
-			ItemStack is = event.getClicker().getItemInHand();
+			ItemStack is = event.getClicker().getInventory().getItemInMainHand();
 			if (!is.getType().equals(Material.STICK)) {
 				Trait trait = getSentinelOrSentryTrait(npc);
 				if (trait != null) {
 					trait.getNPC().faceLocation(event.getClicker().getLocation());
-					trait.getNPC().getDefaultSpeechController()
-							.speak(new SpeechContext("Don't hit me!!!", event.getClicker()));
+					trait.getNPC().speak(new SpeechContext("Don't hit me!!!", event.getClicker()));
 					trait.getNPC().getNavigator().setTarget(event.getClicker(), true);
 				}
 			} else {
@@ -243,18 +244,24 @@ public class MasterMobHunterManager implements Listener {
 	private Trait getSentinelOrSentryTrait(NPC npc) {
 		Trait trait = null;
 		if (CitizensCompat.isSentryOrSentinelOrSentries(npc.getEntity())) {
-			if (npc.hasTrait(CitizensAPI.getTraitFactory().getTraitClass("Sentinel")))
-				trait = npc.getTrait(CitizensAPI.getTraitFactory().getTraitClass("Sentinel"));
-			else if (npc.hasTrait(CitizensAPI.getTraitFactory().getTraitClass("Sentry")))
-				trait = npc.getTrait(CitizensAPI.getTraitFactory().getTraitClass("Sentry"));
+			Class<? extends Trait> sentinelClass = CitizensAPI.getTraitFactory().getTraitClass("Sentinel");
+			if (sentinelClass != null) {
+				trait = npc.getTraitNullable(sentinelClass);
+			}
 
-		} else {// how to handle/add Trait ???
+			if (trait == null) {
+				Class<? extends Trait> sentryClass = CitizensAPI.getTraitFactory().getTraitClass("Sentry");
+				if (sentryClass != null) {
+					trait = npc.getTraitNullable(sentryClass);
+				}
+			}
+		} //else {// how to handle/add Trait ???
 			// npc.addTrait(CitizensAPI.getTraitFactory().getTraitClass("Sentinel"));
 			// trait =
 			// npc.getTrait(CitizensAPI.getTraitFactory().getTraitClass("Sentinel"));
 			// MessageHelper.debug("Sentinel trait added to %s (id=%s)",
 			// npc.getName(), npc.getId());
-		}
+		//}
 		return trait;
 	}
 
@@ -276,22 +283,18 @@ public class MasterMobHunterManager implements Listener {
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
 	private void onPlayerJoin(PlayerJoinEvent event) {
-		Iterator<NPC> itr = CitizensAPI.getNPCRegistry().iterator();
-		while (itr.hasNext()) {
-			NPC npc = itr.next();
-			if (event.getPlayer().getName().equals(npc.getName()) && isMasterMobHunter(npc))
-				update(npc);
-		}
+        for (NPC npc : CitizensAPI.getNPCRegistry()) {
+            if (event.getPlayer().getName().equals(npc.getName()) && isMasterMobHunter(npc))
+                update(npc);
+        }
 	}
 	
 	@EventHandler
 	public void onPlayerQuit(PlayerQuitEvent event) {
-		Iterator<NPC> itr = CitizensAPI.getNPCRegistry().iterator();
-		while (itr.hasNext()) {
-			NPC npc = itr.next();
-			if (event.getPlayer().getName().equals(npc.getName()) && isMasterMobHunter(npc))
-				update(npc);
-		}
+        for (NPC npc : CitizensAPI.getNPCRegistry()) {
+            if (event.getPlayer().getName().equals(npc.getName()) && isMasterMobHunter(npc))
+                update(npc);
+        }
 	}
 
 	// **************************************************************************
