@@ -425,7 +425,7 @@
             <systemPath>${basedir}/lib/Residence6.0.4.2.jar</systemPath>
         </dependency>
 
-        <!-- Towny -->
+        <!-- Towny TODO: Migrate fully to Paper to support 102.X.X+-->
         <dependency>
             <groupId>com.palmergames.bukkit.towny</groupId>
             <artifactId>towny</artifactId>
