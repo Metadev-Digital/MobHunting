@@ -46,7 +46,7 @@ public class CitizensCompat implements Listener, IMobHuntCompat, IFeatureHolder 
     // ****** Standard ******
     private Plugin compatPlugin;
     private static boolean enabled = false, supported = false, loaded = false;
-    private static String sMin, sMax, pMin = "2.0.39", pMax;
+    private static String sMin, sMax, pMin = "2.0.45", pMax;
     private static FeatureList features;
 
     // ****** Plugin Specific ******

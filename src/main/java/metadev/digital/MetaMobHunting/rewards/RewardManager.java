@@ -407,6 +407,14 @@ public class RewardManager {
 			return 0;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return getPrice(mob,plugin.getConfigManager().frostbiteMoney);
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return getPrice(mob,plugin.getConfigManager().sulfurCubeMoney);
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return getPrice(mob,plugin.getConfigManager().camelHuskMoney);
@@ -779,6 +787,14 @@ public class RewardManager {
 			return plugin.getConfigManager().wolfCommands;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return plugin.getConfigManager().frostbiteCommands;
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return plugin.getConfigManager().sulfurCubeCommands;
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return plugin.getConfigManager().camelHuskCommands;
@@ -1103,6 +1119,14 @@ public class RewardManager {
 			return plugin.getConfigManager().wolfMessage;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return plugin.getConfigManager().frostbiteMessage;
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return plugin.getConfigManager().sulfurCubeMessage;
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return plugin.getConfigManager().camelHuskMessage;
@@ -1420,6 +1444,14 @@ public class RewardManager {
 			return plugin.getConfigManager().wolfCmdRunChance;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return plugin.getConfigManager().frostbiteMoneyChance;
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return plugin.getConfigManager().sulfurCubeMoneyChance;
+			}
 			if (Server.isMC121OrNewer()){
                 if(mob instanceof CamelHusk)
                     return plugin.getConfigManager().camelHuskMoneyChance;
@@ -1739,6 +1771,14 @@ public class RewardManager {
 			return plugin.getConfigManager().wolfMcMMOSkillRewardChance;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return plugin.getConfigManager().frostbiteMcMMOSkillRewardChance;
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return plugin.getConfigManager().sulfurCubeMcMMOSkillRewardChance;
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return plugin.getConfigManager().camelHuskMcMMOSkillRewardChance;
@@ -2079,6 +2119,14 @@ public class RewardManager {
 			return getMcMMOXP(mob, plugin.getConfigManager().wolfMcMMOSkillRewardAmount);
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return getMcMMOXP(mob, plugin.getConfigManager().frostbiteMcMMOSkillRewardAmount);
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return getMcMMOXP(mob, plugin.getConfigManager().sulfurCubeMcMMOSkillRewardAmount);
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return getMcMMOXP(mob, plugin.getConfigManager().camelHuskMcMMOSkillRewardAmount);
@@ -2396,6 +2444,14 @@ public class RewardManager {
 			return plugin.getConfigManager().wolfEnabled;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return plugin.getConfigManager().frostbiteEnabled;
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return plugin.getConfigManager().sulfurCubeEnabled;
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return plugin.getConfigManager().camelHuskEnabled;
@@ -2717,6 +2773,14 @@ public class RewardManager {
 			return plugin.getConfigManager().wolfHeadDropHead;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return plugin.getConfigManager().frostbiteHeadDropHead;
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return plugin.getConfigManager().sulfurCubeHeadDropHead;
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return plugin.getConfigManager().camelHuskHeadDropHead;
@@ -3041,6 +3105,14 @@ public class RewardManager {
 			return plugin.getConfigManager().wolfHeadDropChance;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return plugin.getConfigManager().frostbiteHeadDropChance;
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return plugin.getConfigManager().sulfurCubeHeadDropChance;
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return plugin.getConfigManager().camelHuskHeadDropChance;
@@ -3363,6 +3435,14 @@ public class RewardManager {
 			return plugin.getConfigManager().wolfHeadMessage;
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return plugin.getConfigManager().frostbiteHeadMessage;
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return plugin.getConfigManager().sulfurCubeHeadMessage;
+			}
 			if (Server.isMC121OrNewer()){
                 if(mob instanceof CamelHusk)
                     return plugin.getConfigManager().camelHuskHeadMessage;
@@ -3686,6 +3766,14 @@ public class RewardManager {
 			return getPrice(mob, plugin.getConfigManager().wolfHeadPrize);
 
 		} else {
+			if (Server.isAfterProvidedVersion("26.4.0")) {
+				if(mob instanceof Frostbite)
+					return getPrice(mob, plugin.getConfigManager().frostbiteHeadPrize);
+			}
+			if (Server.isAfterProvidedVersion("26.2.0")) {
+				if(mob instanceof SulfurCube)
+					return getPrice(mob, plugin.getConfigManager().sulfurCubeHeadPrize);
+			}
 			if (Server.isMC121OrNewer()){
                 if (mob instanceof CamelHusk)
                     return getPrice(mob, plugin.getConfigManager().camelHuskHeadPrize);
