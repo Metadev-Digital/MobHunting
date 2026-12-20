@@ -1253,6 +1253,13 @@ public class MobHuntingManager implements Listener {
 			return;
 		}
 
+		// Check if kill is against a cube split off of another cube and rewards are disabled
+		if (plugin.getConfigManager().denySlimesToSpiltIfFromSpawner && isCube(killed) && killed.hasMetadata("MH:CubeChild")) {
+			MessageHelper.debug("KillBlocked %s: Killed a cube split off of another cube which rewards are disabled for", player.getName());
+			MessageHelper.debug("======================= kill ended (30.5)=====================");
+			return;
+		}
+
 		// MyPet killed a mob - Assister is the Owner
 		if (MyPetCompat.isKilledByMyPet(killed) && plugin.getConfigManager().enableAssists == true) {
 			info.setAssister(MyPetCompat.getMyPetOwner(killed));
@@ -1308,17 +1315,12 @@ public class MobHuntingManager implements Listener {
 						|| plugin.getGrindingManager().isWhitelisted(player.getLocation()))
 		// && !plugin.getGrindingManager().isPlayerSpeedGrinding(killer, killed)
 		) {
-			// Killstreak
-			if (killed instanceof Slime) {
+			// Killstreak for cubes
+			if (killed instanceof Slime || killed instanceof MagmaCube || killed instanceof SulfurCube) {
 				// Tiny Slime and MagmaCube do no damage or very little
 				// damage, so Killstreak is
 				// not achieved if the mob is small
-				Slime slime = (Slime) killed;
-				if (slime.getSize() != 1)
-					data.handleKillstreak(plugin, player);
-			} else if (killed instanceof MagmaCube) {
-				MagmaCube magmaCube = (MagmaCube) killed;
-				if (magmaCube.getSize() != 1)
+				if (((AbstractCubeMob) killed).getSize() != 1)
 					data.handleKillstreak(plugin, player);
 			} else
 				data.handleKillstreak(plugin, player);
@@ -1398,7 +1400,7 @@ public class MobHuntingManager implements Listener {
 							return;
 						}
 
-						int maxKills = (isSlimeOrMagmaCube(killed) ? 2 : 1)
+						int maxKills = (isCube(killed) ? 2 : 1)
 								* plugin.getConfigManager().grindingDetectionNumberOfDeath;
 
 						// The mob was killed far from last kill area center
@@ -1994,8 +1996,8 @@ public class MobHuntingManager implements Listener {
 		MessageHelper.debug("======================= kill ended (38)=====================");
 	}
 
-	private boolean isSlimeOrMagmaCube(Entity entity) {
-		return entity instanceof Slime || entity instanceof MagmaCube;
+	private boolean isCube(Entity entity) {
+		return entity instanceof Slime || entity instanceof MagmaCube || entity instanceof SulfurCube;
 	}
 
 	/**
@@ -2157,24 +2159,11 @@ public class MobHuntingManager implements Listener {
 						&& !plugin.getGrindingManager().isWhitelisted(event.getEntity().getLocation()))
 					event.getEntity().setMetadata(SPAWNER_BLOCKED, new FixedMetadataValue(plugin, true));
 		}
-		// if (event.getEntityType().equals(EntityType.MAGMA_CUBE))
-		// MessageHelper.debug("MobHuntingManager: a Magma Cube was spawned. The
-		// spawnreason is %s",
-		// event.getSpawnReason());
-		// result is: MobHuntingManager: a Magma Cube was spawned. The spawnreason is
-		// SLIME_SPLIT
-	}
 
-	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-	private void spawnerMobSpawn(SlimeSplitEvent event) {
-		if (plugin.getConfigManager().denySlimesToSpiltIfFromSpawer
-				&& (event.getEntityType().equals(EntityType.MAGMA_CUBE)
-						|| event.getEntityType().equals(EntityType.SLIME))) {
-			if (event.getEntity().hasMetadata(SPAWNER_BLOCKED)) {
-				MessageHelper.debug(
-						"[Splitting Blocked] Splitting i s blocked because the Slime/Magma Cube from a SPAWNER / SPAWNEGG. This behavior can be changed in Config.yml.");
-				event.setCancelled(true);
-			}
+		// Tag cubes spawned from other cubes
+		if (event.getSpawnReason() == CreatureSpawnEvent.SpawnReason.SLIME_SPLIT
+				&& isCube(event.getEntity())) {
+			event.getEntity().setMetadata("MH:CubeChild", new FixedMetadataValue(plugin, true));
 		}
 	}
 

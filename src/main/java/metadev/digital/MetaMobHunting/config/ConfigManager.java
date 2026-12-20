@@ -4130,10 +4130,10 @@ public class ConfigManager extends AutoConfig {
 			+ "\nnaturally and only from SPAWNERS.")
 	public boolean enableRewardsFromCaveSpiders = true;
 
-	@ConfigField(name = "deny_slime_and_maga_cube_to_spilt", category = "grinding.spawners", comment = "Slimes and Maga Cubes can be used for grinding money because that only the"
-			+ "\nmother is marked as from a SPAWNER. Spilitting is therefor denied if the slime/MC is"
+	@ConfigField(name = "deny_rewards_from_split_cubes", category = "grinding.spawners", comment = "Slimes, Maga, and Sulfur Cubes can be used for grinding money because that only the"
+			+ "\nmother is marked as from a SPAWNER. Splitting is therefor denied if the slime/MC is"
 			+ "+\nfrom a SPAWNER. If you want Vanilla behavior set this to false.")
-	public boolean denySlimesToSpiltIfFromSpawer = true;
+	public boolean denySlimesToSpiltIfFromSpawner = true;
 
 	@ConfigField(name = "disable_naturally_dropped_items_from_mobspawners_and_eggs", category = "grinding.spawners", comment = "Let the players get the naturally dropped items from mobs spawned from mobspawners, eggs and from eggs from Dispensers ?")
 	public boolean disableNaturallyDroppedItemsFromMobSpawnersEggsAndDispensers = false;
