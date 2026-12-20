@@ -91,6 +91,7 @@ public class ConfigManager extends AutoConfig {
 		setCategoryComment("mobs.enderman", "### Enderman settings ###");
 		setCategoryComment("mobs.endermite", "### Endermite settings ###");
 		setCategoryComment("mobs.evoker", "### Evoker settings ###");
+		setCategoryComment("mobs.frostbite", "### Frostbite settings ###");
 		setCategoryComment("mobs.ghast", "### Ghast settings ###");
 		setCategoryComment("mobs.giant", "### Giant settings ###");
 		setCategoryComment("mobs.iron_golem", "### Iron Golem settings ###");
@@ -113,6 +114,7 @@ public class ConfigManager extends AutoConfig {
 		setCategoryComment("mobs.spider", "### Spider settings ###");
 		setCategoryComment("mobs.strider", "### Strider settings ###");
 		setCategoryComment("mobs.stray", "### Stray settings ###");
+		setCategoryComment("mobs.sulfur_cube", "### Sulfur Cube settings ###");
 		setCategoryComment("mobs.zoglin", "### Zoglin settings ###");
 		setCategoryComment("mobs.zombie", "### Zombie settings ###");
         setCategoryComment("mobs.zombienautilus", "### Zombie Nautilus settings ###");
@@ -943,6 +945,32 @@ public class ConfigManager extends AutoConfig {
 	public double endermiteHeadDropChance = 0.10;
 	@ConfigField(name = "endermite.head.message", category = "mobs")
 	public String endermiteHeadMessage = "§aThe §7{killed} §adropped a skull on the ground";
+
+	// =====Frostbite============================================
+	@ConfigField(name = "frostbite.enabled", category = "mobs")
+	public boolean frostbiteEnabled = true;
+	@ConfigField(name = "frostbite.message", category = "mobs")
+	public String frostbiteMessage = "You killed a §7{killed}";
+	@ConfigField(name = "frostbite.money.amount", category = "mobs")
+	public String frostbiteMoney = "5:10";
+	@ConfigField(name = "frostbite.money.chance", category = "mobs")
+	public double frostbiteMoneyChance = 1;
+	@ConfigField(name = "frostbite.commands", category = "mobs")
+	public List<HashMap<String, String>> frostbiteCommands = new ArrayList<HashMap<String, String>>();
+	{
+		HashMap<String, String> values1 = new HashMap<String, String>();
+		values1.put("cmd", "give {player} iron_ingot 1");
+		values1.put("chance", "0.33");
+		frostbiteCommands.add(values1);
+	}
+	@ConfigField(name = "frostbite.head.drophead", category = "mobs")
+	public boolean frostbiteHeadDropHead = true;
+	@ConfigField(name = "frostbite.head.value", category = "mobs")
+	public String frostbiteHeadPrize = "0";
+	@ConfigField(name = "frostbite.head.chance", category = "mobs")
+	public double frostbiteHeadDropChance = 0.33;
+	@ConfigField(name = "frostbite.head.message", category = "mobs")
+	public String frostbiteHeadMessage = "§aThe §7{killed} §adropped a skull on the ground";
 
 	// =====Ghast============================================
 	@ConfigField(name = "ghast.enabled", category = "mobs")
@@ -2575,6 +2603,32 @@ public class ConfigManager extends AutoConfig {
     @ConfigField(name = "camelhusk.head.message", category = "passive")
     public String camelHuskHeadMessage = "§aThe §7{killed} §adropped a skull on the ground";
 
+	// =====Sulfur Cube============================================
+	@ConfigField(name = "sulfur_cube.enabled", category = "mobs")
+	public boolean sulfurCubeEnabled = true;
+	@ConfigField(name = "sulfur_cube.message", category = "mobs")
+	public String sulfurCubeMessage = "You killed a §7{killed}";
+	@ConfigField(name = "sulfur_cube.money.amount", category = "mobs")
+	public String sulfurCubeMoney = "5:10";
+	@ConfigField(name = "sulfur_cube.money.chance", category = "mobs")
+	public double sulfurCubeMoneyChance = 1;
+	@ConfigField(name = "sulfur_cube.commands", category = "mobs")
+	public List<HashMap<String, String>> sulfurCubeCommands = new ArrayList<HashMap<String, String>>();
+	{
+		HashMap<String, String> values1 = new HashMap<String, String>();
+		values1.put("cmd", "give {player} iron_ingot 1");
+		values1.put("chance", "0.10");
+		sulfurCubeCommands.add(values1);
+	}
+	@ConfigField(name = "sulfur_cube.head.drophead", category = "mobs")
+	public boolean sulfurCubeHeadDropHead = true;
+	@ConfigField(name = "sulfur_cube.head.value", category = "mobs")
+	public String sulfurCubeHeadPrize = "0";
+	@ConfigField(name = "sulfur_cube.head.chance", category = "mobs")
+	public double sulfurCubeHeadDropChance = 0.10;
+	@ConfigField(name = "sulfur_cube.head.message", category = "mobs")
+	public String sulfurCubeHeadMessage = "§aThe §7{killed} §adropped a skull on the ground";
+
 	// =====Cat============================================
 	@ConfigField(name = "cat.enabled", category = "passive")
 	public boolean catEnabled = true;
@@ -3755,6 +3809,9 @@ public class ConfigManager extends AutoConfig {
 	@ConfigField(name = "frog_level1", category = "achievements.hunter.mob_level")
 	public int frogLevel1 = 100;
 
+	@ConfigField(name = "frostbite_level1", category = "achievements.hunter.mob_level")
+	public int frostbiteLevel1 = 100;
+
 	@ConfigField(name = "ghast_level1", category = "achievements.hunter.mob_level")
 	public int ghastLevel1 = 80;
 
@@ -3901,6 +3958,9 @@ public class ConfigManager extends AutoConfig {
 
 	@ConfigField(name = "strider_level1", category = "achievements.hunter.mob_level")
 	public int striderLevel1 = 100;
+
+	@ConfigField(name = "sulfur_cube_level1", category = "achievements.hunter.mob_level")
+	public int sulfurCubeLevel1 = 100;
 
 	@ConfigField(name = "traderllama_level1", category = "achievements.hunter.mob_level")
 	public int traderllamaLevel1 = 100;
@@ -4578,6 +4638,12 @@ public class ConfigManager extends AutoConfig {
 	public double frogMcMMOSkillRewardChance = 0.025;
 	// Passive mob, risk free
 
+	@ConfigField(name = "skillreward_amount", category = "plugins.mcmmo.mobs.frostbite")
+	public String frostbiteMcMMOSkillRewardAmount = "1";
+	@ConfigField(name = "skillreward_chance", category = "plugins.mcmmo.mobs.frostbite")
+	public double frostbiteMcMMOSkillRewardChance = 0.050;
+	// Hostile mob, low risc
+
 	@ConfigField(name = "skillreward_amount", category = "plugins.mcmmo.mobs.ghast")
 	public String ghastMcMMOSkillRewardAmount = "1";
 	@ConfigField(name = "skillreward_chance", category = "plugins.mcmmo.mobs.ghast")
@@ -4879,6 +4945,12 @@ public class ConfigManager extends AutoConfig {
 	@ConfigField(name = "skillreward_chance", category = "plugins.mcmmo.mobs.strider")
 	public double striderMcMMOSkillRewardChance = 0.025;
 	// Hostile mob, normal
+
+	@ConfigField(name = "skillreward_amount", category = "plugins.mcmmo.mobs.sulfur_cube")
+	public String sulfurCubeMcMMOSkillRewardAmount = "1";
+	@ConfigField(name = "skillreward_chance", category = "plugins.mcmmo.mobs.sulfur_cube")
+	public double sulfurCubeMcMMOSkillRewardChance = 0.04;
+	// Hostile mob, easy
 
 	@ConfigField(name = "skillreward_amount", category = "plugins.mcmmo.mobs.turtle")
 	public String turtleMcMMOSkillRewardAmount = "1";
@@ -5328,6 +5400,8 @@ public class ConfigManager extends AutoConfig {
 			return evokerLevel1;
 		case Farmer:
 			return farmerLevel1;
+		case Frostbite:
+			return frostbiteLevel1;
 		case Ghast:
 			return ghastLevel1;
 		case Giant:
@@ -5406,6 +5480,8 @@ public class ConfigManager extends AutoConfig {
 			return squidLevel1;
 		case Stray:
 			return strayLevel1;
+		case SulfurCube:
+			return sulfurCubeLevel1;
 		case Tadpole:
 			return tadpoleLevel1;
 		case TraderLlama:
@@ -5549,6 +5625,8 @@ public class ConfigManager extends AutoConfig {
 			return getPrice(mob, farmerHeadPrize);
 		case Frog:
 			return getPrice(mob, frogHeadPrize);
+		case Frostbite:
+			return getPrice(mob, frostbiteHeadPrize);
 		case Ghast:
 			return getPrice(mob, ghastHeadPrize);
 		case Giant:
@@ -5623,6 +5701,8 @@ public class ConfigManager extends AutoConfig {
 			return getPrice(mob, squidHeadPrize);
 		case Stray:
 			return getPrice(mob, strayHeadPrize);
+		case SulfurCube:
+			return getPrice(mob, sulfurCubeHeadPrize);
 		case Tadpole:
 			return getPrice(mob, tadpoleHeadPrize);
 		case TraderLlama:
